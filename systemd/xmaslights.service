@@ -9,8 +9,8 @@ Type=simple
 User=root
 WorkingDirectory=/home/joshua/xmaslights
 # Point ExecStart to your Poetry virtualenv's xmaslights binary (`poetry env info --path`)
-ExecStart=/home/joshua/.cache/pypoetry/virtualenvs/xmaslights-py3.11/bin/xmaslights run --config /home/joshua/xmaslights/config.yaml
-ExecStop=/home/joshua/.cache/pypoetry/virtualenvs/xmaslights-py3.11/bin/xmaslights off --config /home/joshua/xmaslights/config.yaml
+ExecStart=/home/joshua/.cache/pypoetry/virtualenvs/xmaslights-RU28vfgA-py3.11/bin/xmaslights run --config /home/joshua/xmaslights/config.yaml
+ExecStop=/home/joshua/.cache/pypoetry/virtualenvs/xmaslights-RU28vfgA-py3.11/bin/xmaslights off --config /home/joshua/xmaslights/config.yaml
 Restart=on-failure
 RestartSec=5
 KillSignal=SIGTERM

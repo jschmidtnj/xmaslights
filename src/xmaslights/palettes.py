@@ -30,11 +30,11 @@ PALETTES: dict[str, tuple[RGB, ...]] = {
     "classic_white": (RED, GREEN, WARM_WHITE),
     "classic_gold": (RED, GREEN, GOLD),
     "vintage_c9": (
-        (255, 20, 10),   # Ruby Red
+        (255, 20, 10),  # Ruby Red
         (255, 125, 10),  # Warm Amber/Orange
-        (10, 200, 35),   # Emerald Green
-        (20, 75, 255),   # Cobalt Blue
-        (255, 195, 110), # Warm White
+        (10, 200, 35),  # Emerald Green
+        (20, 75, 255),  # Cobalt Blue
+        (255, 195, 110),  # Warm White
     ),
     "candy_cane": (RED, WHITE),
     "winter": (ICE_BLUE, WHITE, BLUE, CYAN),

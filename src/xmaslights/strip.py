@@ -168,7 +168,9 @@ class TerminalPreviewStrip(MockStrip):
 
     def show(self) -> None:
         super().show()
-        term_width = self._columns or max(40, min(100, shutil.get_terminal_size((80, 24)).columns - 2))
+        term_width = self._columns or max(
+            40, min(100, shutil.get_terminal_size((80, 24)).columns - 2)
+        )
         step = max(1.0, self._num_pixels / term_width)
         cells: list[str] = []
         count = min(term_width, self._num_pixels)

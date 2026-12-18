@@ -51,21 +51,23 @@ class TestRunner(unittest.TestCase):
 
     def test_cli_list_and_mock_run(self) -> None:
         self.assertEqual(cli_main(["list", "--config", REPO_CONFIG]), 0)
-        rc = cli_main([
-            "run",
-            "--config",
-            REPO_CONFIG,
-            "--backend",
-            "mock",
-            "--num-pixels",
-            "20",
-            "--duration",
-            "0.05",
-            "--fps",
-            "20",
-            "--cycles",
-            "1",
-        ])
+        rc = cli_main(
+            [
+                "run",
+                "--config",
+                REPO_CONFIG,
+                "--backend",
+                "mock",
+                "--num-pixels",
+                "20",
+                "--duration",
+                "0.05",
+                "--fps",
+                "20",
+                "--cycles",
+                "1",
+            ]
+        )
         self.assertEqual(rc, 0)
 
 

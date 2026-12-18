@@ -34,7 +34,7 @@ class Animation(ABC):
             raise ValueError(f"num_pixels must be positive, got {num_pixels}")
         self.num_pixels = num_pixels
 
-    def reset(self) -> None:
+    def reset(self) -> None:  # noqa: B027
         """Reset internal animation state before a new run."""
 
     @abstractmethod
@@ -158,7 +158,9 @@ class VintageC9Animation(Animation):
     def reset(self) -> None:
         self._phases = [self._rng.uniform(0.0, math.tau) for _ in range(self.num_pixels)]
         self._freqs = [self._rng.uniform(1.2, 3.5) for _ in range(self.num_pixels)]
-        self._shimmer_mask = [self._rng.random() < max(0.15, self.twinkle_rate * 2.5) for _ in range(self.num_pixels)]
+        self._shimmer_mask = [
+            self._rng.random() < max(0.15, self.twinkle_rate * 2.5) for _ in range(self.num_pixels)
+        ]
 
     def render(self, elapsed_s: float) -> list[RGB]:
         n_colors = len(self.colors)
@@ -205,7 +207,9 @@ class CandyCaneAnimation(Animation):
             if pos < self.stripe_width - 1:
                 frame.append(self.primary)
             elif pos < self.stripe_width:
-                frame.append(blend_color(self.primary, self.secondary, pos - (self.stripe_width - 1)))
+                frame.append(
+                    blend_color(self.primary, self.secondary, pos - (self.stripe_width - 1))
+                )
             elif pos < period - 1:
                 frame.append(self.secondary)
             else:

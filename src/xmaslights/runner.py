@@ -50,7 +50,11 @@ class LightRunner:
 
     def _build_entry(self, spec: AnimationSpec) -> tuple[Animation, float]:
         anim = create_animation(spec.name, num_pixels=self.strip.num_pixels, **spec.params)
-        duration = spec.duration_s if spec.duration_s is not None else self.config.runner.default_duration_s
+        duration = (
+            spec.duration_s
+            if spec.duration_s is not None
+            else self.config.runner.default_duration_s
+        )
         return anim, duration
 
     def run_animation(self, anim: Animation, duration_s: float | None = None) -> None:

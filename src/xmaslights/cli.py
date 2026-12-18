@@ -33,7 +33,9 @@ def _add_config_and_override_args(parser: argparse.ArgumentParser) -> None:
     )
     parser.add_argument("--num-pixels", type=int, default=None, help="Override total LED count")
     parser.add_argument("--pin", type=str, default=None, help="Override Pi 5 GPIO pin name")
-    parser.add_argument("--brightness", type=float, default=None, help="Override global brightness 0.0-1.0")
+    parser.add_argument(
+        "--brightness", type=float, default=None, help="Override global brightness 0.0-1.0"
+    )
     parser.add_argument(
         "--pixel-order",
         type=str,
@@ -90,7 +92,9 @@ def build_parser() -> argparse.ArgumentParser:
     # run
     run_p = sub.add_parser("run", help="Cycle through animations defined in config.yaml")
     _add_config_and_override_args(run_p)
-    run_p.add_argument("--duration", type=float, default=None, help="Override duration (seconds) per animation")
+    run_p.add_argument(
+        "--duration", type=float, default=None, help="Override duration (seconds) per animation"
+    )
     run_p.add_argument("--fps", type=float, default=None, help="Override target frame rate")
     run_p.add_argument("--shuffle", action="store_true", help="Shuffle animation order each cycle")
     run_p.add_argument(
@@ -101,12 +105,20 @@ def build_parser() -> argparse.ArgumentParser:
     )
 
     # play
-    play_p = sub.add_parser("play", help="Play a single named animation using hardware settings from config.yaml")
-    play_p.add_argument("animation", type=str, help="Name of animation to run (see `xmaslights list`)")
+    play_p = sub.add_parser(
+        "play", help="Play a single named animation using hardware settings from config.yaml"
+    )
+    play_p.add_argument(
+        "animation", type=str, help="Name of animation to run (see `xmaslights list`)"
+    )
     _add_config_and_override_args(play_p)
-    play_p.add_argument("--duration", type=float, default=None, help="Duration in seconds (default: forever)")
+    play_p.add_argument(
+        "--duration", type=float, default=None, help="Duration in seconds (default: forever)"
+    )
     play_p.add_argument("--fps", type=float, default=None, help="Override target frame rate")
-    play_p.add_argument("--palette", type=str, default=None, help="Override color palette name (if supported)")
+    play_p.add_argument(
+        "--palette", type=str, default=None, help="Override color palette name (if supported)"
+    )
 
     # off
     off_p = sub.add_parser("off", help="Turn all LEDs off immediately")
