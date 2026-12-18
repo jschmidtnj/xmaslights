@@ -1,0 +1,13 @@
+[Unit]
+Description=Update xmaslights from GitHub and restart on changes
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Environment=XMASLIGHTS_REPO_DIR=/home/joshua/xmaslights
+Environment=XMASLIGHTS_USER=joshua
+Environment=XMASLIGHTS_BRANCH=main
+Environment=XMASLIGHTS_SERVICE=xmaslights.service
+ExecStart=/home/joshua/xmaslights/scripts/update.sh

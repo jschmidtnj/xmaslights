@@ -103,6 +103,16 @@ runner.run_forever()
    journalctl -u xmaslights.service -f
    ```
 
+### Auto-update from GitHub (`systemd` timer)
+To periodically pull the latest `main` branch from GitHub (every 5 minutes), reinstall dependencies if `pyproject.toml`/`poetry.lock` changed, and restart `xmaslights.service` **only when new commits arrive**:
+```bash
+sudo cp systemd/xmaslights-update.service systemd/xmaslights-update.timer /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now xmaslights-update.timer
+systemctl list-timers xmaslights-update.timer
+journalctl -u xmaslights-update.service -f
+```
+
 ## Linting, Formatting & Tests
 ```bash
 poetry run ruff check .

@@ -7,10 +7,10 @@ Wants=network-online.target
 Type=simple
 # Accessing /dev/pio0 on Raspberry Pi 5 typically requires root (or a pio/gpio udev group)
 User=root
-WorkingDirectory=/home/pi/xmaslights
-# Point ExecStart to your Poetry virtualenv's xmaslights binary
-ExecStart=/home/pi/.cache/pypoetry/virtualenvs/xmaslights-py3.11/bin/xmaslights run --config /home/pi/xmaslights/config.yaml
-ExecStop=/home/pi/.cache/pypoetry/virtualenvs/xmaslights-py3.11/bin/xmaslights off --config /home/pi/xmaslights/config.yaml
+WorkingDirectory=/home/joshua/xmaslights
+# Point ExecStart to your Poetry virtualenv's xmaslights binary (`poetry env info --path`)
+ExecStart=/home/joshua/.cache/pypoetry/virtualenvs/xmaslights-py3.11/bin/xmaslights run --config /home/joshua/xmaslights/config.yaml
+ExecStop=/home/joshua/.cache/pypoetry/virtualenvs/xmaslights-py3.11/bin/xmaslights off --config /home/joshua/xmaslights/config.yaml
 Restart=on-failure
 RestartSec=5
 KillSignal=SIGTERM

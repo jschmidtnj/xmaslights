@@ -1,0 +1,11 @@
+[Unit]
+Description=Periodically pull latest xmaslights from GitHub
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+RandomizedDelaySec=30s
+Persistent=true
+
+[Install]
+WantedBy=timers.target
