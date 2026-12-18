@@ -1,0 +1,130 @@
+# xmaslights configuration (6 x 50-LED WS2811 strings on Raspberry Pi 5)
+
+hardware:
+  num_pixels: 300        # Total LEDs across all daisy-chained strings
+  strings: 6             # Number of physical LED strings
+  leds_per_string: 50    # LEDs per string
+  pin: D18               # Raspberry Pi 5 GPIO pin (PIO)
+  brightness: 0.4        # Global brightness (0.0 to 1.0)
+  pixel_order: RGB       # WS2811 strings are typically RGB (try GRB if red/green are swapped)
+  backend: pi5           # "pi5", "terminal" (ANSI preview), or "mock"
+
+runner:
+  default_duration_s: 45.0   # Default time (seconds) to run each animation
+  transition_fade_s: 1.0     # Smooth crossfade duration between animations
+  fps: 30.0                  # Target frame rate
+  shuffle: false             # Randomize playlist order each cycle
+  max_cycles: null           # null = loop forever, or set an integer
+
+logging:
+  level: INFO                # DEBUG, INFO, WARNING, ERROR
+
+# Custom color palettes (supports "#RRGGBB" hex strings or [R, G, B] lists)
+palettes:
+  custom_tree:
+    - "#ff140a"   # Ruby Red
+    - "#0ac823"   # Emerald Green
+    - "#ffc36e"   # Warm White
+    - "#ffaf14"   # Gold
+
+# Playlist of animations to cycle through (set enabled: false to skip an entry)
+animations:
+  - name: alternating
+    duration_s: 45.0
+    enabled: true
+    params:
+      palette: classic
+      group_size: 3
+      step_interval_s: 0.5
+
+  - name: alternating_fade
+    duration_s: 45.0
+    enabled: true
+    params:
+      palette: custom_tree
+      group_size: 2
+      cycle_s: 2.0
+
+  - name: vintage_c9
+    duration_s: 45.0
+    enabled: true
+    params:
+      twinkle_rate: 0.08
+
+  - name: candy_cane
+    duration_s: 45.0
+    enabled: true
+    params:
+      stripe_width: 6
+      speed: 6.0
+
+  - name: twinkle
+    duration_s: 45.0
+    enabled: true
+    params:
+      palette: warm_gold
+      density: 0.15
+
+  - name: snowfall
+    duration_s: 45.0
+    enabled: true
+    params:
+      flake_count: 28
+      speed: 18.0
+
+  - name: theater_chase
+    duration_s: 45.0
+    enabled: true
+    params:
+      palette: classic
+      spacing: 4
+      step_interval_s: 0.12
+
+  - name: breathing
+    duration_s: 45.0
+    enabled: true
+    params:
+      palette: classic
+      period_s: 4.0
+
+  - name: color_wipe
+    duration_s: 45.0
+    enabled: true
+    params:
+      palette: winter
+      pixels_per_second: 90.0
+
+  - name: rainbow_wave
+    duration_s: 45.0
+    enabled: true
+    params:
+      cycles: 3.0
+      speed: 0.2
+
+  - name: aurora
+    duration_s: 45.0
+    enabled: true
+    params:
+      speed: 0.35
+
+  - name: fireplace
+    duration_s: 45.0
+    enabled: true
+    params:
+      intensity: 0.85
+
+  - name: icicle_comet
+    duration_s: 45.0
+    enabled: true
+    params:
+      comet_count: 5
+      tail_length: 18
+      speed: 35.0
+
+  - name: string_segments
+    duration_s: 45.0
+    enabled: true
+    params:
+      palette: classic
+      leds_per_string: 50
+      step_interval_s: 1.0

@@ -1,0 +1,45 @@
+[tool.poetry]
+name = "xmaslights"
+version = "0.1.0"
+description = "Python library and CLI for cycling Christmas light animations on WS2811 LED strings with Raspberry Pi 5"
+authors = ["Joshua Schmidt <jschmidtnj@gmail.com>"]
+readme = "README.md"
+license = "MIT"
+packages = [{ include = "xmaslights", from = "src" }]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+pyyaml = "^6.0.2"
+adafruit-blinka = { version = "^8.47.0", optional = true }
+adafruit-blinka-raspberry-pi5-neopixel = { version = "^1.0.0rc2", optional = true }
+
+[tool.poetry.extras]
+pi5 = ["adafruit-blinka", "adafruit-blinka-raspberry-pi5-neopixel"]
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3.0"
+ruff = "^0.8.0"
+
+[tool.poetry.scripts]
+xmaslights = "xmaslights.cli:main"
+
+[build-system]
+requires = ["poetry-core>=1.9.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
