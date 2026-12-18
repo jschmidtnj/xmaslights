@@ -48,6 +48,7 @@ poetry install
 
 ### Raspberry Pi 5 deployment
 ```bash
+sudo apt install -y swig liblgpio-dev
 pyenv install 3.11
 pyenv local 3.11
 poetry env use "$(pyenv which python)"

@@ -49,8 +49,9 @@ class Pi5NeoPixelStrip:
             import neopixel  # type: ignore[import-not-found]
         except ImportError as exc:
             raise RuntimeError(
-                "Raspberry Pi 5 NeoPixel libraries are not installed. "
-                "Install them on your Pi 5 with: poetry install --extras pi5"
+                f"Failed to import Raspberry Pi 5 NeoPixel libraries ({exc}). "
+                "Install them on your Pi 5 with: sudo apt install -y swig liblgpio-dev && "
+                "poetry install --extras pi5"
             ) from exc
 
         if not hasattr(board, pin):
